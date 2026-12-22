@@ -1,0 +1,6 @@
+student_name,student_email,student_phone,degree_type,course,graduation_year,issue_date,template
+Rahul Sharma,rahul@example.com,9876543210,B.Tech,Computer Science Engineering,2026,2026-06-01,modern
+Priya Patel,priya@example.com,9812345678,MBA,Business Administration,2026,2026-06-01,royal
+Ankit Verma,ankit@example.com,,M.Tech,Artificial Intelligence,2026,2026-06-01,classic
+Sneha Gupta,sneha@example.com,9833344455,B.Sc,Physics,2026,2026-06-01,minimal
+Mohammed Rizwan,rizwan@example.com,9855566677,MCA,Computer Applications,2026,2026-06-01,modern

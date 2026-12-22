@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificate — {{ cert.certificate_id }}</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  body { margin:0; padding:0; background:#f0f0f0; }
+  #qr-container { display:none; }
+  #qr-container canvas, #qr-container img { width:80px!important; height:80px!important; }
+  @media print {
+    body { background:white; }
+    .no-print { display:none!important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hidden QR generator -->
+<div id="qr-container"></div>
+
+<!-- Certificate Design -->
+{% if template == 'modern' %}
+  {% include 'certificate/modern.html' %}
+{% elif template == 'royal' %}
+  {% include 'certificate/royal.html' %}
+{% elif template == 'minimal' %}
+  {% include 'certificate/minimal.html' %}
+{% else %}
+  {% include 'certificate/classic.html' %}
+{% endif %}
+
+<script>
+// Generate QR code locally using qrcodejs
+(function() {
+  var verifyUrl = {{ verify_url | tojson }};
+  var container = document.getElementById('qr-container');
+
+  try {
+    var qr = new QRCode(container, {
+      text: verifyUrl,
+      width: 150,
+      height: 150,
+      colorDark: '#000000',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+
+    // Wait for QR to render then inject into certificate
+    setTimeout(function() {
+      var qrImg = container.querySelector('img') || container.querySelector('canvas');
+      if (!qrImg) return;
+
+      var src = qrImg.tagName === 'CANVAS' ? qrImg.toDataURL('image/png') : qrImg.src;
+
+      // Find all QR placeholder elements and replace
+      var placeholders = document.querySelectorAll('.qr-img, .qr-block img, .qr-royal img, .qr-min img');
+      placeholders.forEach(function(el) {
+        el.src = src;
+        el.style.display = 'block';
+      });
+
+      // Also find empty qr blocks and inject image
+      var emptyBlocks = document.querySelectorAll('.qr-block, .qr-royal, .qr-min');
+      emptyBlocks.forEach(function(block) {
+        var existingImg = block.querySelector('img');
+        if (!existingImg || existingImg.src === '' || existingImg.src === window.location.href) {
+          var img = document.createElement('img');
+          img.src = src;
+          img.style.cssText = 'width:72px;height:72px;border-radius:4px;display:block;margin:0 auto;';
+          block.insertBefore(img, block.firstChild);
+        }
+      });
+
+    }, 300);
+
+  } catch(e) {
+    console.log('QR generation failed:', e);
+  }
+})();
+
+{% if download or print %}
+// Auto print for download/print mode
+window.onload = function() {
+  setTimeout(function() { window.print(); }, 800);
+};
+{% endif %}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  body { background:#1a0a00; }
+  .cert-wrapper { width:900px; min-height:650px; background:radial-gradient(ellipse at 50% 20%,#2a1800 0%,#0e0800 100%); border:1px solid #5a3e00; box-shadow:0 0 0 6px #0e0800,0 0 0 8px #5a3e00,0 0 40px rgba(180,120,0,0.3); padding:60px 80px; text-align:center; position:relative; overflow:hidden; margin:20px auto; }
+  .gold-pattern { position:absolute; top:0; left:0; right:0; bottom:0; pointer-events:none; background-image:radial-gradient(circle at 100% 0%,rgba(180,130,0,0.08) 0%,transparent 50%),radial-gradient(circle at 0% 100%,rgba(180,130,0,0.08) 0%,transparent 50%); }
+  .seal { width:80px; height:80px; border-radius:50%; border:3px solid #b8860b; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; background:radial-gradient(circle,#2a1800,#0e0800); box-shadow:0 0 20px rgba(184,134,11,0.4); }
+  .seal-inner { font-size:32px; color:#ffd700; }
+  .cert-title { font-family:'Cinzel',serif; font-size:32px; font-weight:700; color:#ffd700; letter-spacing:4px; text-transform:uppercase; margin-bottom:6px; text-shadow:0 0 30px rgba(255,215,0,0.3); }
+  .cert-subtitle { font-family:'Cinzel',serif; font-size:12px; letter-spacing:6px; color:#b8860b; text-transform:uppercase; margin-bottom:28px; }
+  .gold-rule { height:1px; background:linear-gradient(to right,transparent,#b8860b,#ffd700,#b8860b,transparent); margin:20px 0; }
+  .presented-to { font-family:'EB Garamond',serif; font-size:16px; font-style:italic; color:#c8a96e; margin-bottom:14px; }
+  .student-name { font-family:'Cinzel',serif; font-size:40px; font-weight:700; color:#ffd700; text-shadow:0 0 20px rgba(255,215,0,0.25); margin-bottom:20px; line-height:1.2; }
+  .cert-body { font-family:'EB Garamond',serif; font-size:17px; color:#c8a96e; line-height:1.8; margin-bottom:10px; }
+  .cert-body strong { color:#ffd700; font-weight:500; }
+  .degree-line { font-family:'Cinzel',serif; font-size:22px; font-weight:600; color:#ffd700; margin:14px 0; }
+  .bottom-section { display:flex; justify-content:space-between; align-items:flex-end; margin-top:44px; }
+  .sig-col { text-align:center; }
+  .sig-line-r { width:150px; height:1px; background:linear-gradient(to right,transparent,#b8860b,transparent); margin:0 auto 8px; }
+  .sig-label { font-family:'Cinzel',serif; font-size:10px; letter-spacing:2px; color:#7a5500; text-transform:uppercase; }
+  .qr-royal { text-align:center; }
+  .qr-royal img { width:68px; height:68px; border:2px solid #5a3e00; border-radius:4px; display:block; margin:0 auto; }
+  .cert-id-royal { font-family:monospace; font-size:10px; color:#7a5500; margin-top:6px; letter-spacing:1px; }
+  .college-name-r { font-family:'Cinzel',serif; font-size:15px; color:#b8860b; letter-spacing:2px; margin-bottom:8px; }
+  @media print { body { background:#1a0a00; -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
+</style>
+
+<div class="cert-wrapper">
+  <div class="gold-pattern"></div>
+  <div class="seal"><div class="seal-inner">🎓</div></div>
+  <div class="college-name-r">{{ cert.college_name }}</div>
+  <div class="cert-title">Certificate of Graduation</div>
+  <div class="cert-subtitle">EduVerify 2.0 · {% if cert.blockchain_status == 'confirmed' %}⛓️ Blockchain Authenticated{% else %}Authenticated{% endif %}</div>
+  <div class="gold-rule"></div>
+  <div class="presented-to">This is to certify with honour that</div>
+  <div class="student-name">{{ cert.student_name }}</div>
+  <div class="cert-body">having fulfilled all the prescribed academic requirements<br>is hereby awarded the degree of</div>
+  <div class="degree-line">{{ cert.degree_type }}</div>
+  <div class="cert-body">in <strong>{{ cert.course }}</strong><br>in the year <strong>{{ cert.graduation_year }}</strong><br><span style="font-size:14px;color:#7a5500;">Issued on {{ cert.formatted_issue_date }}</span></div>
+  <div class="gold-rule"></div>
+  <div class="bottom-section">
+    <div class="sig-col"><div class="sig-line-r"></div><div class="sig-label">Vice Chancellor</div></div>
+    <div class="qr-royal">
+      <img src="" alt="QR Code">
+      <div class="cert-id-royal">{{ cert.certificate_id }}</div>
+    </div>
+    <div class="sig-col"><div class="sig-line-r"></div><div class="sig-label">Registrar</div></div>
+  </div>
+</div>

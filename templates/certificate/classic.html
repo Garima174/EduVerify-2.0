@@ -1,0 +1,64 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  .cert-wrapper { width:900px; min-height:640px; background:#fffef9; border:2px solid #b8a06a; box-shadow:0 0 0 8px #fffef9,0 0 0 10px #b8a06a,0 0 0 18px #fffef9,0 0 0 20px #8c6f3a; padding:60px 80px; position:relative; text-align:center; margin:20px auto; font-family:'Cormorant Garamond',serif; }
+  .cert-corner { position:absolute; width:50px; height:50px; border-color:#b8a06a; border-style:solid; }
+  .cert-corner.tl { top:30px; left:30px; border-width:3px 0 0 3px; }
+  .cert-corner.tr { top:30px; right:30px; border-width:3px 3px 0 0; }
+  .cert-corner.bl { bottom:30px; left:30px; border-width:0 0 3px 3px; }
+  .cert-corner.br { bottom:30px; right:30px; border-width:0 3px 3px 0; }
+  .cert-logo-text { font-size:13px; letter-spacing:4px; text-transform:uppercase; color:#8c6f3a; }
+  .cert-divider { display:flex; align-items:center; justify-content:center; gap:12px; margin:18px 0; color:#b8a06a; font-size:18px; }
+  .cert-divider::before,.cert-divider::after { content:''; flex:1; height:1px; background:linear-gradient(to right,transparent,#b8a06a,transparent); }
+  .cert-title { font-family:'Playfair Display',serif; font-size:38px; font-weight:700; color:#2c1f0e; margin:10px 0 6px; }
+  .cert-subtitle { font-size:14px; letter-spacing:3px; color:#8c6f3a; text-transform:uppercase; margin-bottom:28px; }
+  .student-name { font-family:'Playfair Display',serif; font-size:42px; font-weight:700; color:#1a1200; border-bottom:2px solid #b8a06a; display:inline-block; padding-bottom:4px; margin:10px 0 18px; }
+  .cert-body p { font-size:16px; color:#555; margin-bottom:8px; }
+  .cert-body .detail { font-size:18px; color:#3a2a10; margin:4px 0; }
+  .degree-highlight { font-family:'Playfair Display',serif; font-size:26px; color:#5a3e00; margin:14px 0 8px; }
+  .cert-footer { display:flex; justify-content:space-between; align-items:flex-end; margin-top:40px; }
+  .sig-block { text-align:center; }
+  .sig-line { width:160px; border-top:1.5px solid #555; margin:0 auto 6px; }
+  .sig-label { font-size:12px; color:#777; letter-spacing:1px; text-transform:uppercase; }
+  .cert-id-block { text-align:center; }
+  .cert-id-label { font-size:11px; letter-spacing:2px; color:#999; text-transform:uppercase; }
+  .cert-id-value { font-size:12px; font-family:monospace; color:#5a3e00; font-weight:600; margin-top:4px; }
+  .qr-block img { width:72px; height:72px; margin-bottom:6px; }
+  @media print { body { background:white; } .cert-wrapper { box-shadow:none; } }
+</style>
+
+<div class="cert-wrapper">
+  <div class="cert-corner tl"></div><div class="cert-corner tr"></div>
+  <div class="cert-corner bl"></div><div class="cert-corner br"></div>
+
+  <div class="cert-logo-text">✦ EduVerify 2.0 ✦</div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:20px;color:#5a3e00;margin:6px 0;">{{ cert.college_name }}</h2>
+
+  <div class="cert-divider">✦</div>
+  <div class="cert-title">Certificate of Graduation</div>
+  <div class="cert-subtitle">This is to certify that</div>
+
+  <div class="cert-body">
+    <div class="student-name">{{ cert.student_name }}</div>
+    <p>has successfully completed all requirements for the degree of</p>
+    <div class="degree-highlight">{{ cert.degree_type }}</div>
+    <p class="detail">in <strong>{{ cert.course }}</strong></p>
+    <p class="detail">in the year <strong>{{ cert.graduation_year }}</strong></p>
+    <p style="margin-top:10px;font-size:14px;color:#888;">Issue Date: {{ cert.formatted_issue_date }}</p>
+  </div>
+
+  <div class="cert-divider">✦</div>
+
+  <div class="cert-footer">
+    <div class="sig-block"><div class="sig-line"></div><div class="sig-label">Registrar / Principal</div></div>
+    <div class="cert-id-block qr-block">
+      <img src="" alt="QR Code" style="width:72px;height:72px;display:block;margin:0 auto 6px;">
+      <div class="cert-id-label">Certificate ID</div>
+      <div class="cert-id-value">{{ cert.certificate_id }}</div>
+      {% if cert.blockchain_status == 'confirmed' %}
+      <div style="font-size:10px;color:#059669;margin-top:2px;">⛓️ Blockchain Verified</div>
+      {% endif %}
+    </div>
+    <div class="sig-block"><div class="sig-line"></div><div class="sig-label">Dean of Academics</div></div>
+  </div>
+</div>

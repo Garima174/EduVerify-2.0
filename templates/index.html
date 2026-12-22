@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EduVerify 2.0 — Multi-College Graduation Certificate Verification Platform with Blockchain">
+<title>EduVerify 2.0 — Digital Certificate Platform</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="/style.css">
+
+<!-- QR Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     LANDING SCREEN
+     ════════════════════════════════════════ -->
+<div class="auth-screen" id="screen-landing">
+  <div style="position:absolute;top:20px;right:20px;">
+    <button class="theme-toggle" onclick="toggleTheme()">☀️</button>
+  </div>
+
+  <!-- Hero -->
+  <div style="text-align:center;max-width:680px;padding:0 20px;animation:fadeUp 0.5s cubic-bezier(0.4,0,0.2,1) both;">
+    <div style="font-size:64px;margin-bottom:20px;">🎓</div>
+    <div style="font-family:'Syne',sans-serif;font-size:42px;font-weight:800;color:var(--text);letter-spacing:-2px;line-height:1.1;margin-bottom:16px;">
+      EduVerify <span style="color:var(--accent-light);">2.0</span>
+    </div>
+    <div style="font-size:18px;color:var(--text-2);margin-bottom:8px;line-height:1.6;">
+      The modern platform for issuing, managing &amp; verifying graduation certificates.
+    </div>
+    <div style="font-size:14px;color:var(--text-3);margin-bottom:40px;">Trusted by colleges · Verified by QR &amp; Blockchain · Private for students</div>
+
+    <!-- CTA buttons -->
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:48px;">
+      <button class="btn btn-primary btn-lg" onclick="showLoginScreen('superadmin')">👑 Super Admin</button>
+      <button class="btn btn-secondary btn-lg" onclick="showLoginScreen('college')">🏫 College Login</button>
+      <button class="btn btn-secondary btn-lg" onclick="showLoginScreen('student')">🎓 Student Login</button>
+      <button class="btn btn-ghost btn-lg" onclick="showPublicVerify()">🔍 Verify Certificate</button>
+    </div>
+
+    <!-- Features -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:760px;margin:0 auto;" class="landing-features-grid">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:8px;">🏫</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:var(--text);margin-bottom:4px;">Multi-College</div>
+        <div style="font-size:12px;color:var(--text-3);">One platform for all colleges</div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:8px;">🎓</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:var(--text);margin-bottom:4px;">4 Templates</div>
+        <div style="font-size:12px;color:var(--text-3);">Classic, Modern, Royal, Minimal</div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:8px;">⛓️</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:var(--text);margin-bottom:4px;">Blockchain Registry</div>
+        <div style="font-size:12px;color:var(--text-3);">Tamper-proof on Ethereum</div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:8px;">🔒</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:var(--text);margin-bottom:4px;">Secure IDs</div>
+        <div style="font-size:12px;color:var(--text-3);">Separate Student &amp; Certificate IDs</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     LOGIN SCREEN
+     ════════════════════════════════════════ -->
+<div class="auth-screen" id="screen-login">
+  <div style="position:absolute;top:20px;left:20px;">
+    <button class="btn btn-ghost btn-sm" onclick="showLanding()">← Back</button>
+  </div>
+  <div style="position:absolute;top:20px;right:20px;">
+    <button class="theme-toggle" onclick="toggleTheme()">☀️</button>
+  </div>
+
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-mark">EduVerify <span>2.0</span></div>
+      <div class="auth-logo-sub">Digital Certificate Platform</div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="superadmin" onclick="switchAuthTab('superadmin')">👑 Admin</button>
+      <button class="auth-tab" data-tab="college" onclick="switchAuthTab('college')">🏫 College</button>
+      <button class="auth-tab" data-tab="student" onclick="switchAuthTab('student')">🎓 Student</button>
+    </div>
+
+    <!-- Super Admin Form -->
+    <div id="form-superadmin" class="login-form">
+      <div class="auth-title">Super Admin Login</div>
+      <div class="auth-subtitle">Platform owner access · Full control</div>
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input class="form-control" id="sa-username" type="text" placeholder="superadmin" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-control" id="sa-password" type="password" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button class="btn btn-primary btn-full" onclick="loginSuperAdmin()">Sign In →</button>
+    </div>
+
+    <!-- College Form -->
+    <div id="form-college" class="login-form hidden">
+      <div class="auth-title">College Login</div>
+      <div class="auth-subtitle">Manage your institution's certificates</div>
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input class="form-control" id="col-username" type="text" placeholder="college_username" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-control" id="col-password" type="password" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button class="btn btn-primary btn-full" onclick="loginCollege()">Sign In →</button>
+    </div>
+
+    <!-- Student Form -->
+    <div id="form-student" class="login-form hidden">
+      <div class="auth-title">Student Login</div>
+      <div class="auth-subtitle">Access your graduation certificate</div>
+      <div class="form-group">
+        <label class="form-label">Student ID</label>
+        <input class="form-control" id="stu-id" type="text" placeholder="STU-2026-XXXXXX" style="font-family:monospace;letter-spacing:1px;" autocomplete="off">
+        <div class="text-xs text-muted mt-4">Your private Student ID was shared by your college via email or WhatsApp.</div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="loginStudent()">View My Certificate →</button>
+    </div>
+
+    <div class="text-center mt-16">
+      <button class="btn btn-ghost btn-sm" onclick="showPublicVerify()">🔍 Verify a Certificate</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     DASHBOARD SCREEN (College + SuperAdmin)
+     ════════════════════════════════════════ -->
+<div class="dashboard-screen" id="screen-dashboard" style="display:none;">
+
+  <!-- Sidebar overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebarMobile()"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-mark">EduVerify <span>2.0</span></div>
+      <div class="sidebar-role-badge" id="sidebar-role-badge">Loading…</div>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <!-- Populated by JS -->
+    </nav>
+    <div class="sidebar-footer" id="sidebar-footer">
+      <!-- Populated by JS -->
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="hamburger" onclick="toggleSidebarMobile()">☰</button>
+        <div class="topbar-title" id="topbar-title">EduVerify 2.0</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="theme-toggle" onclick="toggleTheme()">☀️</button>
+        <button class="btn btn-ghost btn-sm" onclick="showPublicVerify()">🔍 Verify</button>
+      </div>
+    </header>
+
+    <!-- Pages Container -->
+    <div class="page-content" id="page-container">
+      <!-- Pages rendered by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     STUDENT CERTIFICATE SCREEN
+     ════════════════════════════════════════ -->
+<div class="student-cert-page" id="screen-student">
+  <div class="student-topbar">
+    <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px;letter-spacing:-0.5px;color:var(--text);">
+      EduVerify <span style="color:var(--accent-light);">2.0</span>
+    </div>
+    <div id="student-cert-info"></div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="theme-toggle" onclick="toggleTheme()">☀️</button>
+      <button class="btn btn-ghost btn-sm" onclick="logout()">🚪 Logout</button>
+    </div>
+  </div>
+  <div class="student-body">
+    <div style="text-align:center;margin-bottom:24px;">
+      <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--text);">Your Graduation Certificate</div>
+      <div style="font-size:14px;color:var(--text-2);margin-top:6px;">Verified &amp; issued by your college via EduVerify 2.0</div>
+    </div>
+    <div class="cert-preview-container">
+      <iframe id="cert-iframe" class="cert-preview-iframe" src="about:blank"></iframe>
+    </div>
+    <div class="cert-actions-bar">
+      <button class="btn btn-primary btn-lg" onclick="downloadCert(App.user.certificate?.certificate_id)">⬇️ Download PDF</button>
+      <button class="btn btn-secondary btn-lg" onclick="printCertificate()">🖨️ Print</button>
+      <button class="btn btn-secondary btn-lg" onclick="shareCertificate()">🔗 Share</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PUBLIC VERIFICATION SCREEN
+     ════════════════════════════════════════ -->
+<div class="verify-screen" id="screen-verify">
+  <div style="position:absolute;top:20px;left:20px;">
+    <button class="btn btn-ghost btn-sm" onclick="showLanding()">← Home</button>
+  </div>
+  <div style="position:absolute;top:20px;right:20px;">
+    <button class="theme-toggle" onclick="toggleTheme()">☀️</button>
+  </div>
+
+  <div class="verify-hero">
+    <h1>Verify <span>Certificate</span></h1>
+    <p>Instantly verify the authenticity of any EduVerify graduation certificate on MySQL and Ethereum Blockchain — no login required.</p>
+  </div>
+
+  <div class="verify-cards">
+    <!-- Verify by ID -->
+    <div class="verify-card" id="verify-cert-section">
+      <div class="verify-card-icon">🔍</div>
+      <h3>Certificate ID</h3>
+      <p>Enter the Certificate ID printed on the certificate or found in the QR code.</p>
+      <div class="form-group">
+        <input class="form-control" id="verify-input" placeholder="CERT-2026-XXXXXX" style="font-family:monospace;letter-spacing:1px;text-align:center;font-size:16px;" oninput="this.value=this.value.toUpperCase()">
+      </div>
+      <button class="btn btn-primary btn-full" onclick="verifyCertificate()">Verify Now →</button>
+    </div>
+
+    <!-- QR Scanner -->
+    <div class="verify-card">
+      <div class="verify-card-icon">📷</div>
+      <h3>Scan QR Code</h3>
+      <p>Use your device camera to scan the QR code on the certificate for instant verification.</p>
+      <div id="qr-scanner-section" class="hidden">
+        <div id="qr-reader" style="margin-bottom:12px;border-radius:12px;overflow:hidden;"></div>
+        <button class="btn btn-danger btn-full btn-sm" style="margin-top:8px;" onclick="stopQRScanner()">⏹ Stop Camera</button>
+      </div>
+      <div id="qr-camera-blocked" class="hidden">
+        <div style="background:var(--warning-dim);border:1px solid rgba(245,158,11,0.3);border-radius:10px;padding:16px;margin-bottom:12px;font-size:13px;color:var(--warning);text-align:left;">
+          <strong>⚠️ Camera blocked on localhost</strong><br><br>
+          To enable camera, open Chrome and go to:<br>
+          <code style="background:var(--surface);padding:4px 8px;border-radius:4px;display:block;margin:8px 0;font-size:12px;word-break:break-all;">chrome://flags/#unsafely-treat-insecure-origin-as-secure</code>
+          Add <code style="background:var(--surface);padding:2px 6px;border-radius:4px;">http://localhost:5000</code> → Enable → Relaunch Chrome
+        </div>
+        <button class="btn btn-secondary btn-full btn-sm" onclick="retryQRScanner()">🔄 Try Again</button>
+      </div>
+      <button class="btn btn-secondary btn-full" onclick="startQRScanner()" id="qr-start-btn">📷 Start Camera</button>
+    </div>
+  </div>
+
+  <!-- Verification Result -->
+  <div id="verify-result" class="hidden" style="width:100%;max-width:560px;margin-top:24px;"></div>
+</div>
+
+<!-- ════════════════════════════════════════
+     TOAST CONTAINER
+     ════════════════════════════════════════ -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ════════════════════════════════════════
+     GLOBAL MODAL CONTAINER
+     ════════════════════════════════════════ -->
+<div id="global-modals"></div>
+
+<script>
+// Set sidebar role badge after JS loads
+document.addEventListener('DOMContentLoaded', () => {
+  const badge = document.getElementById('sidebar-role-badge');
+  if (badge) badge.textContent = '';
+});
+</script>
+
+<script src="/script.js"></script>
+
+<script>
+// After script.js loads, override showDashboard to also set the badge
+const _origShowDashboard = window.showDashboard;
+window.showDashboard = function(role) {
+  if (typeof _origShowDashboard === 'function') {
+    _origShowDashboard(role);
+  }
+  const badge = document.getElementById('sidebar-role-badge');
+  if (badge) {
+    if (role === 'super_admin') badge.textContent = '👑 Super Admin';
+    else if (role === 'college') badge.textContent = '🏫 College';
+  }
+  const screen = document.getElementById('screen-dashboard');
+  if (screen) screen.style.display = 'flex';
+};
+</script>
+
+</body>
+</html>

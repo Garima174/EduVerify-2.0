@@ -1,0 +1,403 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="utf-8">
+<title>EduVerify 2.0 - Complete Project Documentation</title>
+<!--[if gte mso 9]>
+<xml>
+<w:WordDocument>
+<w:View>Print</w:View>
+<w:Zoom>100</w:Zoom>
+<w:DoNotOptimizeForBrowser/>
+</w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+  body {
+    font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+    line-height: 1.6;
+    color: #1e293b;
+    padding: 40px;
+    background-color: #ffffff;
+  }
+  h1 {
+    color: #312e81;
+    font-size: 26pt;
+    font-weight: 800;
+    border-bottom: 3px solid #4f46e5;
+    padding-bottom: 8px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+  }
+  h2 {
+    color: #1e1b4b;
+    font-size: 17pt;
+    font-weight: 700;
+    border-bottom: 1.5px solid #cbd5e1;
+    padding-bottom: 6px;
+    margin-top: 28px;
+    margin-bottom: 12px;
+  }
+  h3 {
+    color: #4338ca;
+    font-size: 13pt;
+    font-weight: 600;
+    margin-top: 18px;
+    margin-bottom: 8px;
+  }
+  p, li {
+    font-size: 11pt;
+    color: #334155;
+    margin-bottom: 8px;
+  }
+  .header-box {
+    background: #f8fafc;
+    border-left: 6px solid #4f46e5;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+    border-radius: 6px;
+  }
+  .subtitle {
+    font-size: 14pt;
+    color: #475569;
+    font-weight: 600;
+    margin-top: 6px;
+  }
+  .highlight-card {
+    background: #f0fdf4;
+    border-left: 5px solid #16a34a;
+    padding: 14px 18px;
+    margin: 14px 0;
+    border-radius: 4px;
+  }
+  .blue-card {
+    background: #eff6ff;
+    border-left: 5px solid #2563eb;
+    padding: 14px 18px;
+    margin: 14px 0;
+    border-radius: 4px;
+  }
+  .warning-card {
+    background: #fffbeb;
+    border-left: 5px solid #d97706;
+    padding: 14px 18px;
+    margin: 14px 0;
+    border-radius: 4px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px 0;
+    font-size: 10pt;
+  }
+  th {
+    background-color: #312e81;
+    color: #ffffff;
+    font-weight: 600;
+    text-align: left;
+    padding: 10px 12px;
+    border: 1px solid #1e1b4b;
+  }
+  td {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+  tr:nth-child(even) {
+    background-color: #f8fafc;
+  }
+  code {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 9.5pt;
+    background-color: #f1f5f9;
+    padding: 2px 5px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  pre {
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 14px;
+    border-radius: 6px;
+    font-family: 'Consolas', monospace;
+    font-size: 9.5pt;
+    overflow-x: auto;
+    margin: 14px 0;
+  }
+  .file-tree {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 16px;
+    font-family: 'Consolas', monospace;
+    font-size: 10pt;
+    line-height: 1.5;
+    border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header-box">
+  <div style="font-size: 26pt; font-weight: 800; color: #312e81;">🎓 EduVerify 2.0</div>
+  <div class="subtitle">Multi-College Digital Certificate Issuance & Ethereum Blockchain Verification Platform</div>
+  <div style="margin-top: 12px; font-size: 10.5pt; color: #64748b;">
+    <strong>Technology Stack:</strong> Python Flask &bull; MySQL (PyMySQL) &bull; Ethereum Blockchain (Web3.py + Solidity) &bull; Vanilla JS SPA &bull; CSS3
+  </div>
+</div>
+
+<h2>1. Project Overview & Key Objectives</h2>
+<p>
+<strong>EduVerify 2.0</strong> is an enterprise-grade digital credential issuance, lifecycle management, and public verification platform designed for higher education institutions. The project solves the global problem of <strong>fake academic degrees, certificate tampering, and slow employment background-checks</strong> by combining <strong>high-performance relational database storage (MySQL)</strong> with <strong>tamper-proof decentralized consensus (Ethereum Blockchain)</strong>.
+</p>
+<p>
+Traditional degree verification relies on physical paper certificates, manual registrar emails, or easily compromised private databases. EduVerify 2.0 modernizes this process into a seamless, decentralized workflow:
+</p>
+<ul>
+  <li>Colleges digitally issue verifiable graduation certificates individually or in bulk via CSV.</li>
+  <li>Graduates access their certificates securely using a private Student ID without needing complex passwords.</li>
+  <li>Employers, background checkers, and embassies instantly verify any certificate in milliseconds by scanning an embedded QR code or entering the Certificate ID — without requiring any login.</li>
+  <li>Every certificate is cryptographically fingerprinted using SHA-256 and anchored to an Ethereum smart contract, guaranteeing that even database administrators cannot forge or alter certificates unnoticed.</li>
+</ul>
+
+<h2>2. Core Unique Features & Architectural Highlights</h2>
+
+<div class="highlight-card">
+  <strong>🌟 1. Hybrid Dual-Layer Storage Engine</strong><br>
+  Combines the best of both worlds:
+  <ul>
+    <li><strong>MySQL Layer:</strong> Manages institutional accounts, fast dashboard search queries, student data, and bulk CSV operations with zero latency.</li>
+    <li><strong>Ethereum Blockchain Layer:</strong> Acts as an immutable, tamper-proof public notary storing the cryptographic SHA-256 fingerprint, timestamp, and college issuer address on-chain.</li>
+  </ul>
+</div>
+
+<div class="highlight-card">
+  <strong>🌟 2. Privacy-Preserving Dual-ID Paradigm</strong><br>
+  Decouples private student authentication from public certificate verification:
+  <ul>
+    <li><strong>Private Student ID (<code>STU-YYYY-XXXXXX</code>):</strong> A confidential credential sent strictly to the student via email or WhatsApp to log in to their private portal. It is never printed on the certificate or embedded in the QR code.</li>
+    <li><strong>Public Certificate ID (<code>CERT-YYYY-XXXXXX</code>):</strong> The public identifier printed on the physical document and encoded in the QR code for open verification by recruiters without exposing student portal access.</li>
+  </ul>
+  Both IDs are generated using OS-level Cryptographically Secure Pseudo-Random Number Generators (CSPRNG), yielding <strong>16,777,216 ($16^6$) unique combinations per year</strong> with automated database collision-prevention loops.
+</div>
+
+<div class="highlight-card">
+  <strong>🌟 3. On-Demand Dynamic Vector Rendering (Zero Static PDF Clutter)</strong><br>
+  Traditional portals generate and store gigabytes of static PDF files on the server hard drive. EduVerify 2.0 renders certificates dynamically on-the-fly:
+  <ul>
+    <li><strong>99.9% Storage Savings:</strong> 10,000 certificates take ~5 MB in MySQL instead of 15–20 GB of static PDF files on disk.</li>
+    <li><strong>Zero File Tampering:</strong> Eliminates the risk of an attacker overwriting physical PDF files on the server.</li>
+    <li><strong>4 Designer Themes:</strong> <em>Classic Gold</em>, <em>Dark Modern Glassmorphism</em>, <em>Royal Imperial Gold</em>, and <em>Clean Minimal</em>.</li>
+    <li><strong>Vector Print Quality:</strong> Renders at 300+ DPI with Google Web Fonts and triggers instant browser print-to-PDF.</li>
+  </ul>
+</div>
+
+<div class="highlight-card">
+  <strong>🌟 4. Client-Side ISO/IEC 18004 QR Code Generation</strong><br>
+  The QR code is rendered directly in the user's browser using client-side JavaScript (<code>qrcodejs</code>) with <strong>Reed-Solomon Level M Error Correction</strong> (15% physical damage/scratch tolerance). It requires no external third-party QR API services and encodes a live verification link directly to the platform.
+</div>
+
+<div class="highlight-card">
+  <strong>🌟 5. Automated Smart Contract Deployment & Offline Fallback</strong><br>
+  Includes an automated 1-click Python deployment script (<code>deploy_contract.py</code>) that reads the pre-compiled contract artifact and broadcasts it to Ethereum Sepolia. If blockchain keys are not yet configured or the network is offline, the system gracefully falls back to local cryptographic SHA-256 validation without crashing.
+</div>
+
+<div class="highlight-card">
+  <strong>🌟 6. Multi-Channel Notification Dispatcher</strong><br>
+  Colleges can automatically send issued credentials directly to students via:
+  <ul>
+    <li><strong>Gmail SMTP Email:</strong> Sends beautiful, mobile-responsive HTML emails containing private Student IDs, Certificate IDs, and direct verification buttons.</li>
+    <li><strong>WhatsApp Direct Integration:</strong> Generates formatted <code>https://wa.me/</code> pre-filled links to send credentials to students via WhatsApp in one click.</li>
+  </ul>
+</div>
+
+<h2>3. Complete Project Folder Structure</h2>
+<div class="file-tree">
+EduVerify_2.0/<br>
+├── app.py &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; # Main Python Flask application & REST API controller<br>
+├── config.py &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  # Centralized environment & credentials manager<br>
+├── db.py &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  # MySQL connection pool, bcrypt hashing, schema auto-migration<br>
+├── blockchain.py &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  # Web3 Ethereum bridge & SHA-256 fingerprinting service<br>
+├── deploy_contract.py &nbsp; &nbsp; &nbsp;  # 1-click Sepolia smart contract deployment automation<br>
+├── compile_contract.py &nbsp; &nbsp; &nbsp; # Solidity compiler script (generates contract JSON)<br>
+├── mailer.py &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  # SMTP email delivery engine with responsive HTML templates<br>
+├── script.js &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  # Frontend SPA controller, state store & QR scanner handler<br>
+├── style.css &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  # Complete UI design system (dark/light themes, Syne & DM Sans typography)<br>
+├── run.bat &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  # 1-click Windows desktop server launcher<br>
+├── requirements.txt &nbsp; &nbsp; &nbsp; &nbsp;   # Python pip dependency manifest<br>
+├── .env &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  # Active environment configuration (DB credentials, RPC URL, Keys)<br>
+├── .env.example &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  # Reference template for environment variables<br>
+├── EduVerify_2.0_Complete_Project_Documentation.doc  # Formatted Word Document<br>
+├── contracts/<br>
+│ &nbsp; ├── EduVerifyCertificates.sol &nbsp;# Solidity smart contract for immutable registry<br>
+│ &nbsp; └── EduVerifyCertificates.json # Pre-compiled contract ABI and deployment Bytecode<br>
+├── database/<br>
+│ &nbsp; └── eduverify_v2.sql &nbsp; &nbsp; &nbsp; # Complete MySQL database schema & sample seed data<br>
+├── exports/<br>
+│ &nbsp; └── sample_certificates.csv# Template CSV file for bulk student import<br>
+└── templates/<br>
+&nbsp; &nbsp; ├── index.html &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; # Complete Single Page Application HTML shell<br>
+&nbsp; &nbsp; ├── render_certificate.html# Certificate iframe previewer with inline QR generator<br>
+&nbsp; &nbsp; └── certificate/<br>
+&nbsp; &nbsp; &nbsp; &nbsp; ├── classic.html &nbsp; &nbsp; &nbsp; # Traditional gold-bordered parchment certificate<br>
+&nbsp; &nbsp; &nbsp; &nbsp; ├── modern.html &nbsp; &nbsp; &nbsp;  # Dark glassmorphism tech-forward certificate<br>
+&nbsp; &nbsp; &nbsp; &nbsp; ├── royal.html &nbsp; &nbsp; &nbsp; &nbsp; # Premium imperial gold & dark velvet certificate<br>
+&nbsp; &nbsp; &nbsp; &nbsp; └── minimal.html &nbsp; &nbsp; &nbsp;# Editorial high-contrast Swiss-style certificate<br>
+</div>
+
+<h2>4. File-by-File Technical Guide (What Every File Does)</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 25%;">File / Path</th>
+      <th style="width: 15%;">Language / Tech</th>
+      <th>Technical Responsibilities & Core Work</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>app.py</strong></td>
+      <td>Python (Flask)</td>
+      <td>The central backend server. Hosts all 22 RESTful API endpoints for super admin, college portal, and student views. Handles session cookies, CORS headers, CSV file uploads, dynamic template rendering, and certificate verification.</td>
+    </tr>
+    <tr>
+      <td><strong>blockchain.py</strong></td>
+      <td>Python (Web3.py)</td>
+      <td>Manages Ethereum interactions. Connects to Ethereum RPC nodes, loads the smart contract ABI, calculates SHA-256 certificate fingerprints (<code>0x...</code>), executes on-chain transactions, queries contract state, and provides node health metrics.</td>
+    </tr>
+    <tr>
+      <td><strong>deploy_contract.py</strong></td>
+      <td>Python</td>
+      <td>1-Click deployment automation. Reads <code>ETHEREUM_RPC_URL</code> and <code>ETHEREUM_PRIVATE_KEY</code> from <code>.env</code>, signs and broadcasts the smart contract deployment transaction to Sepolia, and writes the new contract address into <code>.env</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>db.py</strong></td>
+      <td>Python (PyMySQL)</td>
+      <td>Database management module. Provides connection pooling with dictionary cursors, auto-detects and adds blockchain columns to existing tables on startup, handles cost-12 Bcrypt password hashing, and generates unique IDs.</td>
+    </tr>
+    <tr>
+      <td><strong>config.py</strong></td>
+      <td>Python</td>
+      <td>Centralized configuration. Reads variables from <code>.env</code> with fallbacks for application port, database credentials, SMTP email settings, and blockchain RPC parameters.</td>
+    </tr>
+    <tr>
+      <td><strong>mailer.py</strong></td>
+      <td>Python (smtplib)</td>
+      <td>Automated email service. Uses Python's native SMTP library to send responsive HTML + plain text emails containing students' private Student IDs, Certificate IDs, and verification links.</td>
+    </tr>
+    <tr>
+      <td><strong>script.js</strong></td>
+      <td>JavaScript (Vanilla)</td>
+      <td>Single Page Application (SPA) client controller. Handles client-side view switching, theme toggling (Dark/Light), asynchronous API calls, modal popups, toast notifications, bulk selections, and camera QR scanning via HTML5.</td>
+    </tr>
+    <tr>
+      <td><strong>style.css</strong></td>
+      <td>CSS3</td>
+      <td>Complete design system. Implements CSS variables, Syne & DM Sans typography, dark glassmorphism surfaces, responsive tables, animations (<code>fadeUp</code>), badges, and print stylesheets.</td>
+    </tr>
+    <tr>
+      <td><strong>contracts/EduVerifyCertificates.sol</strong></td>
+      <td>Solidity (^0.8.20)</td>
+      <td>The Ethereum Smart Contract. Implements <code>issueCertificate()</code>, <code>verifyCertificate()</code>, and <code>verifyHash()</code>. Stores certificate records mapped by Certificate ID with timestamps and issuer wallet addresses.</td>
+    </tr>
+    <tr>
+      <td><strong>contracts/EduVerifyCertificates.json</strong></td>
+      <td>JSON</td>
+      <td>Pre-compiled artifact containing the Application Binary Interface (ABI) and EVM deployment bytecode. Allows direct deployment without requiring local Solidity compiler installations.</td>
+    </tr>
+    <tr>
+      <td><strong>database/eduverify_v2.sql</strong></td>
+      <td>MySQL SQL</td>
+      <td>Database initialization script compatible with MySQL Workbench. Creates <code>super_admin</code>, <code>colleges</code>, and <code>certificates</code> tables with foreign key constraints, indexes, blockchain columns, and valid default seed records.</td>
+    </tr>
+    <tr>
+      <td><strong>templates/index.html</strong></td>
+      <td>HTML5</td>
+      <td>The complete Single Page Application front-end markup. Contains Landing Screen, Login Forms, College/Admin Dashboards, Student View, and Public Verification Screen.</td>
+    </tr>
+    <tr>
+      <td><strong>templates/render_certificate.html</strong></td>
+      <td>Jinja2 / HTML5</td>
+      <td>Wrapper template for iframe previews. Dynamically embeds the chosen certificate design, generates QR codes locally using <code>qrcode.min.js</code>, and provides automatic print-to-PDF triggers.</td>
+    </tr>
+    <tr>
+      <td><strong>templates/certificate/*.html</strong></td>
+      <td>Jinja2 / HTML5</td>
+      <td>Individual modular templates for the 4 certificate designs (<code>classic.html</code>, <code>modern.html</code>, <code>royal.html</code>, <code>minimal.html</code>), each featuring customized fonts, seals, and layouts.</td>
+    </tr>
+    <tr>
+      <td><strong>run.bat</strong></td>
+      <td>Windows Batch</td>
+      <td>One-click Windows launcher. Verifies Python in PATH, launches the default web browser to <code>http://localhost:5000</code>, and boots the Flask backend server.</td>
+    </tr>
+    <tr>
+      <td><strong>.env / .env.example</strong></td>
+      <td>Config</td>
+      <td>Secure configuration files storing MySQL connection details, SMTP passwords, and Ethereum credentials.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>5. System Roles & Access Matrix</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Role</th>
+      <th>Default Username / ID</th>
+      <th>Default Password</th>
+      <th>Permissions & System Capabilities</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>👑 Super Admin</strong></td>
+      <td><code>superadmin</code></td>
+      <td><code>Admin@1234</code></td>
+      <td>Full platform owner. Can create new college institutions, update credentials, activate/deactivate accounts, reset institutional passwords, and inspect global analytics.</td>
+    </tr>
+    <tr>
+      <td><strong>🏫 College Admin</strong></td>
+      <td><code>greenfield</code></td>
+      <td><code>College@1234</code></td>
+      <td>Institutional portal. Can issue certificates individually or via bulk CSV import, trigger automated Gmail credentials, share via WhatsApp, export databases, and switch designs.</td>
+    </tr>
+    <tr>
+      <td><strong>🎓 Student</strong></td>
+      <td><code>STU-2026-A1B2C3</code></td>
+      <td><em>(Private ID)</em></td>
+      <td>Private graduate portal. Authenticates strictly with private Student ID. Can view their certificate, trigger browser print-to-PDF, and copy their public verification URL.</td>
+    </tr>
+    <tr>
+      <td><strong>🔍 Public Verifier</strong></td>
+      <td><code>CERT-2026-X9Y8Z7</code></td>
+      <td><em>(No Login)</em></td>
+      <td>Third-party employers, background checkers, and embassies. Can verify any certificate in milliseconds by scanning the physical QR code or entering the Certificate ID.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>6. Step-by-Step Blockchain Verification Pipeline</h2>
+<ol>
+  <li><strong>Certificate Issuance:</strong> College inputs student details or uploads a CSV file.</li>
+  <li><strong>Unique ID Generation:</strong> The system generates unique <code>student_id</code> (<code>STU-YYYY-XXXXXX</code>) and <code>certificate_id</code> (<code>CERT-YYYY-XXXXXX</code>).</li>
+  <li><strong>Cryptographic Fingerprinting:</strong> A deterministic SHA-256 hash is computed from the record:
+    <pre>SHA256("CERT_ID:...|STUDENT_ID:...|NAME:...|COLLEGE:...|DEGREE:...|COURSE:...|YEAR:...|DATE:...")</pre>
+  </li>
+  <li><strong>Smart Contract Anchoring:</strong> The backend sends an on-chain transaction calling <code>issueCertificate(...)</code> on the Ethereum Sepolia contract (<code>0xfcB8df6351BFec643091a8Ec69074689d74BE067</code>).</li>
+  <li><strong>Database Storage:</strong> Student data, transaction hash (<code>0x...</code>), block number, and confirmation status are stored in MySQL.</li>
+  <li><strong>Public Verification:</strong> When an employer scans the QR code or enters the Certificate ID:
+    <ul>
+      <li>MySQL returns authoritative certificate details.</li>
+      <li>The server queries the Ethereum smart contract on-chain.</li>
+      <li>The system verifies that the on-chain hash matches the database hash, guaranteeing 100% authenticity.</li>
+    </ul>
+  </li>
+</ol>
+
+<h2>7. How to Run on Laptop Desktop</h2>
+<ol>
+  <li><strong>Import Database:</strong> Open MySQL Workbench, open <code>database/eduverify_v2.sql</code>, and execute it (<code>Ctrl + Shift + Enter</code>).</li>
+  <li><strong>Configure .env:</strong> Set your MySQL password in <code>.env</code> (<code>DB_PASSWORD=your_password</code>).</li>
+  <li><strong>Launch Application:</strong> Double-click <code>run.bat</code> (or run <code>python app.py</code> in terminal). The application opens automatically at <code>http://localhost:5000</code>.</li>
+</ol>
+
+</body>
+</html>

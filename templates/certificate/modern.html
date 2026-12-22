@@ -1,0 +1,60 @@
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  body { background:#0d0d0d; }
+  .cert-wrapper { width:900px; min-height:600px; background:linear-gradient(135deg,#18181b 60%,#1e1a2e 100%); border-radius:20px; border:1px solid rgba(255,255,255,0.08); padding:56px 70px; position:relative; overflow:hidden; color:#fff; margin:20px auto; }
+  .bg-orb { position:absolute; border-radius:50%; filter:blur(80px); pointer-events:none; }
+  .bg-orb-1 { width:400px; height:400px; background:rgba(109,40,217,0.18); top:-100px; right:-80px; }
+  .bg-orb-2 { width:300px; height:300px; background:rgba(59,130,246,0.12); bottom:-60px; left:-60px; }
+  .top-bar { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:48px; }
+  .ev-badge { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:6px 14px; font-family:'DM Sans',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#a78bfa; }
+  .college-name { font-family:'Syne',sans-serif; font-size:16px; font-weight:600; color:#e2e8f0; margin-top:8px; }
+  .cert-type-tag { font-family:'DM Sans',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#7c3aed; background:rgba(124,58,237,0.15); border:1px solid rgba(124,58,237,0.3); border-radius:20px; padding:4px 14px; display:inline-block; margin-bottom:16px; }
+  .presented-to { font-family:'DM Sans',sans-serif; font-size:14px; color:#94a3b8; margin-bottom:10px; }
+  .student-name { font-family:'Syne',sans-serif; font-size:46px; font-weight:800; color:#fff; line-height:1.1; background:linear-gradient(135deg,#fff 40%,#a78bfa 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:18px; }
+  .cert-statement { font-family:'DM Sans',sans-serif; font-size:15px; color:#94a3b8; line-height:1.7; }
+  .cert-statement strong { color:#e2e8f0; }
+  .info-pills { display:flex; flex-wrap:wrap; gap:10px; margin:24px 0; }
+  .pill { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:8px 18px; }
+  .pill-label { font-family:'DM Sans',sans-serif; font-size:10px; text-transform:uppercase; letter-spacing:1.5px; color:#64748b; }
+  .pill-value { font-family:'Syne',sans-serif; font-size:14px; font-weight:600; color:#e2e8f0; margin-top:2px; }
+  .bottom-bar { display:flex; justify-content:space-between; align-items:flex-end; padding-top:32px; border-top:1px solid rgba(255,255,255,0.08); }
+  .sig-col { text-align:center; }
+  .sig-line-m { width:120px; height:1px; background:rgba(255,255,255,0.2); margin:0 auto 8px; }
+  .sig-label { font-family:'DM Sans',sans-serif; font-size:11px; color:#64748b; text-transform:uppercase; letter-spacing:1.5px; }
+  .qr-block { text-align:center; }
+  .qr-block img { width:72px; height:72px; border-radius:8px; border:1px solid rgba(255,255,255,0.1); display:block; margin:0 auto; }
+  .cert-id { font-family:monospace; font-size:11px; color:#7c3aed; margin-top:6px; }
+  @media print { body { background:#0d0d0d; -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
+</style>
+
+<div class="cert-wrapper">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="top-bar">
+    <div>
+      <div class="ev-badge">EduVerify 2.0 ✦ {% if cert.blockchain_status == 'confirmed' %}⛓️ On-Chain Verified{% else %}Verified{% endif %}</div>
+      <div class="college-name">{{ cert.college_name }}</div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-family:'DM Sans',sans-serif;font-size:11px;color:#64748b;letter-spacing:1.5px;text-transform:uppercase;">Issue Date</div>
+      <div style="font-family:'Syne',sans-serif;font-size:14px;color:#a78bfa;margin-top:4px;">{{ cert.formatted_issue_date }}</div>
+    </div>
+  </div>
+  <div class="cert-type-tag">Certificate of Graduation</div>
+  <div class="presented-to">Proudly presented to</div>
+  <div class="student-name">{{ cert.student_name }}</div>
+  <div class="cert-statement">for successfully fulfilling all academic requirements for the degree of <strong>{{ cert.degree_type }}</strong> in <strong>{{ cert.course }}</strong>, graduating in the year <strong>{{ cert.graduation_year }}</strong>.</div>
+  <div class="info-pills">
+    <div class="pill"><div class="pill-label">Programme</div><div class="pill-value">{{ cert.degree_type }}</div></div>
+    <div class="pill"><div class="pill-label">Specialisation</div><div class="pill-value">{{ cert.course }}</div></div>
+    <div class="pill"><div class="pill-label">Year</div><div class="pill-value">{{ cert.graduation_year }}</div></div>
+  </div>
+  <div class="bottom-bar">
+    <div class="sig-col"><div class="sig-line-m"></div><div class="sig-label">Registrar</div></div>
+    <div class="qr-block">
+      <img src="" alt="QR Code">
+      <div class="cert-id">{{ cert.certificate_id }}</div>
+    </div>
+    <div class="sig-col"><div class="sig-line-m"></div><div class="sig-label">Dean</div></div>
+  </div>
+</div>
